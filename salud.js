@@ -45,8 +45,8 @@ const fila=it=>`<div class="ss-i"><i class="e-${it.nivel==='urgente'?'caido':'av
 /* ---- hechos de hoy (incidentes y eventos; con el historial, todas las alertas) ---- */
 function hechos(c){
   const out=[];
-  (c.d.incidentes||[]).forEach(i=>out.push({ts:i.detectado_en,t:'Se detectó un problema en '+(c.NM[i.componente]||i.componente),tipoK:'servicio',tipoN:'Servicios y sistemas',estado:i.resuelto_en?'atendida':'abierta',urg:true,canal:null}));
-  (c.d.eventos||[]).forEach(v=>out.push({ts:v.creado_en,t:(SALUD_EV[v.tipo]||v.tipo)+' · '+(c.NM['equipo:'+v.estacion]||v.estacion)+(v.detalle?' · '+v.detalle:''),tipoK:'equipo',tipoN:'Computadoras de caja',estado:'aviso',urg:false,canal:null}));
+  (c.d.incidentes||[]).filter(i=>c.visibles(i.componente)).forEach(i=>out.push({ts:i.detectado_en,t:'Se detectó un problema en '+(c.NM[i.componente]||i.componente),tipoK:'servicio',tipoN:'Servicios y sistemas',estado:i.resuelto_en?'atendida':'abierta',urg:true,canal:null}));
+  (c.d.eventos||[]).filter(v=>c.visibles('equipo:'+v.estacion)).forEach(v=>out.push({ts:v.creado_en,t:(SALUD_EV[v.tipo]||v.tipo)+' · '+(c.NM['equipo:'+v.estacion]||v.estacion)+(v.detalle?' · '+v.detalle:''),tipoK:'equipo',tipoN:'Computadoras de caja',estado:'aviso',urg:false,canal:null}));
   return out;
 }
 function filasHist(c){
@@ -93,7 +93,7 @@ function htmlComputadoras(c){
   const L=c.pend.filter(i=>i.area==='computadoras'),est=estDe(L);
   const sd=Object.keys(c.AH).filter(k=>k.startsWith('equipo:')&&c.visibles(k)&&c.AH[k].estado==='sin_datos');
   let h=`<div class="dayl">Hoy · <b>${esc(sHora(c.d.hora))}</b></div><div class="sb"><i class="e-${est}"></i><b>${L.length?esc(fraseDe(L)):'Las computadoras de caja reportan con normalidad'}</b><span>${sd.length?esc(plural(sd.length,'computadora todavía sin kit instalado','computadoras todavía sin kit instalado'))+'.':'Última revisión '+esc(sHace(c.d.ultima_revision))+'.'}</span></div>`;
-  return h+c.hEq;
+  return h+(typeof controlVista!=='undefined'?controlVista.todo():'')+c.hEq;
 }
 
 /* ---- ALERTAS ---- */
