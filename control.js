@@ -122,7 +122,7 @@ function tel(t){
   return `<div class="ctl" data-rv-box="${esc(obj)}"><h3 class="ctl-t">Control desde aquí</h3>${nota}
     <div class="ctl-b"><button type="button" class="out ctl-btn" data-rev="uno" data-obj="${esc(obj)}">Pedir al teléfono que responda ahora</button></div>
     <p class="ctl-e" data-rv-estado="${esc(obj)}" role="status" aria-live="polite">${linea(obj)}</p>
-    <div class="ctl-b"><a class="out ctl-btn" href="${URL_PANTALLA}" target="_blank" rel="noopener" data-rev-pant="${esc(t.empresa)}">Abrir la pantalla del teléfono</a></div>
+    <div class="ctl-b"><a class="out ctl-btn" href="${URL_PANTALLA}?empresa=${encodeURIComponent(t.empresa)}" target="_blank" rel="noopener" data-rev-pant="${esc(t.empresa)}">Abrir la pantalla del teléfono</a></div>
     <p class="ctl-n">${esc(pant)}</p>
     <details class="ctl-d"><summary>Otras órdenes al teléfono</summary>${ordenes}<p class="ctl-n">Cada orden despierta primero al teléfono para que se haga en segundos. Si el teléfono no se puede despertar, la recibe en su próximo latido.</p></details>
     <p class="ctl-n">Depuración inalámbrica (ADB): solo alcanza dentro de la red del local. Fuera de esa red, la vía es la pantalla remota. Se pide desde la pantalla remota con el usuario administrador general.</p></div>`;
